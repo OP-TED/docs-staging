@@ -443,16 +443,28 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Enterprise Architect (EA) model centered redesign</p>
+<p>Enterprise Architect (EA) model centred redesign: the criteria and code lists are generated from the EA conceptual model</p>
 </li>
 <li>
-<p>Replaced Criterion code list with Exclusion Ground and Selection Criterion code lists</p>
+<p>Data model migrated from Excel to JSON (<code>criterion/espd-edm.json</code>)</p>
+</li>
+<li>
+<p>Criterion code list replaced by the Exclusion Ground and Selection Criterion code lists</p>
 </li>
 <li>
 <p>Harmonisation with eCertis UUIDs</p>
 </li>
 <li>
-<p>GitHub restructuring</p>
+<p><code>codelists/codelists.json</code>: a machine-readable index of all code lists, with their versions and sources</p>
+</li>
+<li>
+<p>Upgrade to UBL 2.4 distribution files in <code>schemas/</code></p>
+</li>
+<li>
+<p>Schematron and XSL validation files in <code>validation/</code></p>
+</li>
+<li>
+<p>Enhanced models for the Demo site</p>
 </li>
 </ul>
 </div>
@@ -470,13 +482,7 @@
 <p><strong>GitHub issue <a href="https://github.com/OP-TED/ESPD-EDM/issues/413">#413</a> - Investigate the official list and certificate in the ESPD-EDM OTHER-EO-PQS sheet</strong></p>
 </li>
 <li>
-<p><strong>GitHub issue <a href="https://github.com/OP-TED/ESPD-EDM/issues/422">#422</a> - Purely national Exclusion Ground - dynamic structure</strong></p>
-</li>
-<li>
 <p><strong>GitHub issue <a href="https://github.com/OP-TED/ESPD-EDM/issues/423">#423</a> - Mapping the SubContractor to the Tenderer</strong></p>
-</li>
-<li>
-<p><strong>GitHub issue <a href="https://github.com/OP-TED/ESPD-EDM/issues/424">#424</a> - Where could we find translations for SUBCRITERIONs descriptions</strong></p>
 </li>
 </ul>
 </div>
@@ -498,16 +504,10 @@
 <p>Uniformity of descriptions for QUESTION objects</p>
 </li>
 <li>
-<p>Fix missing SUBCRITERION block (EG C24 and SC C34)</p>
+<p>Merge SC "authorisation" (C27) and "membership" (C28) into "slc-suit-auth-mbrshp" (C66)</p>
 </li>
 <li>
-<p>Fix missing REQUIREMENT_GROUP block (SC C51, C52 and C53)</p>
-</li>
-<li>
-<p>Deprecated SC "authorisation" (C27) and "membership" (C28)</p>
-</li>
-<li>
-<p>Added EG "exg-mis-unrel-sec" (C67) and SC "slc-suit-auth-mbrshp" (C66)</p>
+<p>Added EG "exg-mis-unrel-sec" (C67)</p>
 </li>
 </ul>
 </div>
@@ -517,7 +517,7 @@
 <div class="ulist">
 <ul>
 <li>
-<p>UBL 2.4 distribution files updated. The folder ubl-2.4 contains the official distribution files from OASIS - UBL Project</p>
+<p>UBL 2.4 distribution files updated. The folder schemas contains the official distribution files from OASIS - UBL Project</p>
 </li>
 </ul>
 </div>
@@ -564,19 +564,16 @@
 <li>
 <p>Updated business section</p>
 </li>
+<li>
+<p>The business rules page is generated automatically from the Schematron rules, so it always matches the rules used for validation</p>
+</li>
 </ul>
 </div>
-<div class="paragraph">
-<p><strong>Release Notes</strong></p>
 </div>
+<div class="sect2">
+<h3 id="_demo_site"><a class="anchor" href="#_demo_site"></a>1.7. Demo site</h3>
 <div class="paragraph">
-<p>Release Notes have been updated for the online documentation.</p>
-</div>
-<div class="paragraph">
-<p><strong>Readme file</strong></p>
-</div>
-<div class="paragraph">
-<p>The Readme file for v5.0.0 has been updated as well.</p>
+<p>The <a href="demo.html" class="xref page">ESPD Demo Site</a> has been added. It is a user interface (UI) to create, import and export ESPD Requests and ESPD Responses in version 5.0.0. The UI is generated from the ESPD-EDM models, so users can see how the models work in practice.</p>
 </div>
 <hr>
 <div class="paragraph">
