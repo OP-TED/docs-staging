@@ -539,10 +539,6 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock">Services must consume <code>espd-edm.json</code> instead of the Excel file. The JSON provides a hierarchical part/section/criteria/components tree. See <a href="technical/criterion-data-model-json.html" class="xref page">Criterion Data Model (JSON)</a>.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>eForms lot identifiers</strong></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Lot identifiers now follow the eForms pattern: <code>LOT-0001</code>, <code>LOT-0002</code>, <code>GLO-0001</code>. Services generating lot references must use this format.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Code list metadata (codelists.json)</strong></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A new <code>codelists.json</code> file provides machine-readable metadata for all code lists (identifiers, versions, agencies). Services managing code lists dynamically should consume this file.</p></td>
 </tr>
@@ -617,9 +613,6 @@
 </li>
 <li>
 <p><i class="fa fa-square-o"></i> Code list references split: <code>ExclusionGround</code> + <code>SelectionCriterion</code> (not single <code>Criterion</code> list)</p>
-</li>
-<li>
-<p><i class="fa fa-square-o"></i> Lot identifiers use eForms format (<code>LOT-0001</code>)</p>
 </li>
 <li>
 <p><i class="fa fa-square-o"></i> Criterion UUIDs verified against eCertis (check C27, C28 &#8594; C66 migration)</p>

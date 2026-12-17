@@ -505,10 +505,13 @@
 <h2 id="_lot_identifiers"><a class="anchor" href="#_lot_identifiers"></a>Lot Identifiers</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>To keep the ESPD aligned with the notice it belongs to, this version of the ESPD adopts the eForms lot identifier format instead of defining its own. The same identifiers used in the eForms Contract Notice are reused, unchanged, in the ESPD Request and ESPD Response. This guarantees that a selection criterion associated with <code>LOT-0002</code> in the ESPD refers to exactly the same lot as <code>LOT-0002</code> in the notice.</p>
+<p>The ESPD does not define how lots are named. The identifier of a lot in an ESPD is the identifier used for that lot in the procurement documents of the procedure, for example the contract notice or the tender documents. The same identifier is used in the ESPD Request and the ESPD Response, so that a selection criterion associated with a lot refers to exactly the same lot as the procurement documents.</p>
 </div>
 <div class="paragraph">
-<p>Identifiers follow a fixed prefix + zero-padded sequence number pattern:</p>
+<p>The ESPD does not validate the format of the identifier. For procedures published as eForms notices, the lot identifiers follow the eForms format described below. National procedures can use different identifiers, as defined in their own procurement documents. Every ESPD Request and ESPD Response contains at least one lot.</p>
+</div>
+<div class="paragraph">
+<p>The eForms identifiers follow a fixed prefix + zero-padded sequence number pattern:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -545,7 +548,10 @@
 <p>The four-digit sequence is zero-padded (<code>0001</code>, not <code>1</code>) and numbering starts at <code>0001</code> for lots and groups. A procedure that is not divided into lots is still treated as having exactly one "technical" lot, whose identifier is <code>LOT-0000</code>.</p>
 </div>
 <div class="paragraph">
-<p>These identifiers are the values carried by <code>cac:ProcurementProjectLotReference/cbc:ID</code> in both ESPD documents. In line with the ESPD-EDM&#8217;s alignment with eForms, these identifiers follow the eForms format, and the authoritative rules for allowed values live in the eForms specification; the ESPD reuses them unchanged.</p>
+<p>The lot identifiers are the values carried by <code>cac:ProcurementProjectLotReference/cbc:ID</code> in both ESPD documents. When the procurement documents use eForms identifiers, the authoritative rules for allowed values live in the eForms specification; the ESPD reuses them unchanged.</p>
+</div>
+<div class="paragraph">
+<p>A buyer is not obliged to provide an ESPD Request. An economic operator that prepares an ESPD Response without a Request takes the lot identifier from the procurement documents, for example the lot identifier shown in the contract notice. In an eForms notice, a procedure that is not divided into lots carries the identifier <code>LOT-0000</code> for its single technical lot, and that identifier is used. If the procurement documents of a procedure give no lot identifier at all, <code>LOT-0000</code> can be used for the whole procedure.</p>
 </div>
 <div class="admonitionblock note">
 <table>
@@ -619,8 +625,8 @@ In line with the ESPD-EDM&#8217;s alignment with eForms, the lot, group-of-lots 
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Lot identifier format</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">eForms format: <code>LOT-0001</code>, <code>GLO-0001</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Same identifiers as in the Request</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Taken from the procurement documents (eForms format: <code>LOT-0001</code>, <code>GLO-0001</code>, <code>LOT-0000</code> for no lots)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Same identifiers as in the procurement documents and the Request</p></td>
 </tr>
 </tbody>
 </table>

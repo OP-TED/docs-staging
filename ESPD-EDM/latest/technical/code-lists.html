@@ -578,7 +578,7 @@ For Genericodes it is different. In this version ESPD provides the genericode (g
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><strong>REQUIREMENT</strong>:</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">For identifiers, this ESPD specification requires at least (and always) the mandatory attribute <code>schemeAgencyID</code>. When identifying parties, like the Economic Operator, the Buyer, etc., the attribute <code>schemeID</code> SHOULD also be used (for this use the code list <a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/EOIDType.gc">EOIDType</a>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">For identifiers, this ESPD specification requires at least (and always) the attribute <code>schemeAgencyID</code> with a non-empty value (rule BR-OTH-02). When identifying parties, like the Economic Operator, the Buyer, etc., the attribute <code>schemeID</code> SHOULD also be used. If <code>schemeID</code> is used on a party identifier (<code>cac:PartyIdentification/cbc:ID</code>), its value MUST be a code of the code list <a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/EOIDType.gc">EOIDType</a>. See <a href="#identifier-attributes-in-espd">Using the identifier attributes in the ESPD</a>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -712,7 +712,119 @@ For Genericodes it is different. In this version ESPD provides the genericode (g
 </table>
 </div>
 <div class="sect2">
-<h3 id="_xml_example_root_element_attributes"><a class="anchor" href="#_xml_example_root_element_attributes"></a>1.5. XML Example — root element attributes</h3>
+<h3 id="identifier-attributes-in-espd"><a class="anchor" href="#identifier-attributes-in-espd"></a>1.5. Using the identifier attributes in the ESPD</h3>
+<div class="paragraph">
+<p>The attributes in Table 4 are defined by UN/CEFACT (Core Component Technical Specification) and adopted by UBL. In UBL all of them are optional. They describe the identifier, they are not part of its value:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>schemeID</code> says to which identification scheme the value belongs, for example <code>VAT</code> for a VAT number.</p>
+</li>
+<li>
+<p><code>schemeAgencyID</code> says which organisation is responsible for (maintains) that scheme.</p>
+</li>
+<li>
+<p><code>schemeVersionID</code> says which version of the scheme is used.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The ESPD adds the following constraints on top of UBL:</p>
+</div>
+<div class="paragraph">
+<p><em>Table 5. How the ESPD uses the identifier attributes</em></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><strong>Attribute</strong></th>
+<th class="tableblock halign-left valign-top"><strong>In UBL</strong></th>
+<th class="tableblock halign-left valign-top"><strong>In the ESPD</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schemeAgencyID</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mandatory, with a non-empty value, on the identifiers covered by rule BR-OTH-02. The value itself is not validated.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schemeID</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SHOULD be used on party identifiers. If used there, the value must be a code of the code list <a href="https://github.com/OP-TED/ESPD-EDM/tree/v5.0.0/codelists/EOIDType.gc">EOIDType</a> (validated). On other identifiers it is optional and not validated.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>schemeVersionID</code>, <code>schemeName</code>, <code>schemeAgencyName</code>, <code>schemeURI</code>, <code>schemeDataURI</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Optional and not validated.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The ESPD does not provide lists of values for <code>schemeID</code> or <code>schemeAgencyID</code>, with the exception of the code list EOIDType for the <code>schemeID</code> of party identifiers. Implementers and users choose the values that describe the identifier best. The ESPD does not interpret these values.</p>
+</div>
+<div class="paragraph">
+<p>For <code>schemeAgencyID</code> we recommend the following, in line with the UBL definition (the organisation responsible for the identification scheme):</p>
+</div>
+<div class="paragraph">
+<p><em>Table 6. Recommended values of schemeAgencyID</em></p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><strong>The identifier is&#8230;&#8203;</strong></th>
+<th class="tableblock halign-left valign-top"><strong><code>schemeAgencyID</code> is&#8230;&#8203;</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Issued by an authority, for example a VAT number or a national register number</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The issuing authority, for example <code>ES-AEAT</code> for a Spanish VAT number issued by the Spanish Tax Agency.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Assigned by a (pre)qualification system</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The identifier of that system, as described for the criterion "Economic operator registered in a pre qualification system".</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generated by software or by an organisation, for example a document identifier or UUID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The organisation or system that generated the value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defined by the ESPD, for example the identifiers of criteria and criterion properties</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>OP</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not covered above, or the responsible agency is not known</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A non-empty value that describes the source of the identifier as well as possible.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The readable name of the agency can be added in the attribute <code>schemeAgencyName</code>. UBL expects <code>schemeAgencyID</code> to be an identifier, ideally from a recognised list (UBL refers by default to the UN/EDIFACT code list 3055). Acronyms such as <code>ES-AEAT</code> are not part of such a list; they are used here because the ESPD has no list of its own.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The XML example files of the ESPD contain placeholders written between <code>XXX</code>, for example <code>XXXESPD-SERVICEXXX</code>. Implementations replace them with their own values.
+=== XML Example — root element attributes
+</td>
+</tr>
+</table>
+</div>
 <div class="paragraph">
 <p>This fragment of XML shows how the compulsory attributes are used for some of the root elements of an ESPD Request document.</p>
 </div>
