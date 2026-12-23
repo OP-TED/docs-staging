@@ -590,11 +590,11 @@
       <li class="component">
         <a class="title" href="../../../../../ESPD-EDM/latest/index.html">ESPD EDM</a>
         <ul class="versions">
-            <li class="version is-latest">
-              <a href="../../../../../ESPD-EDM/latest/index.html">5.0.0</a>
-            </li>
             <li class="version">
-              <a href="../../../../../ESPD-EDM/4.1.0/index.html">4.1.0</a>
+              <a href="../../../../../ESPD-EDM/5.0.0/index.html">5.0.0-rc</a>
+            </li>
+            <li class="version is-latest">
+              <a href="../../../../../ESPD-EDM/latest/index.html">4.1.0</a>
             </li>
             <li class="version">
               <a href="../../../../../ESPD-EDM/4.0.0/index.html">4.0.0</a>
@@ -777,6 +777,16 @@ NEVER</pre>
 <pre>&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;Z
 &lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;+&lt;zone-hours&gt;:&lt;zone-minutes&gt;
 &lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;-&lt;zone-hours&gt;:&lt;zone-minutes&gt;</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../expressions/literals.html#expr-date-time-literal" class="xref page">Date-time literal</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>&lt;year&gt;-&lt;month&gt;-&lt;day&gt;T&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;Z
+&lt;year&gt;-&lt;month&gt;-&lt;day&gt;T&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;+&lt;zone-hours&gt;:&lt;zone-minutes&gt;
+&lt;year&gt;-&lt;month&gt;-&lt;day&gt;T&lt;hours&gt;:&lt;minutes&gt;:&lt;seconds&gt;-&lt;zone-hours&gt;:&lt;zone-minutes&gt;</pre>
 </div>
 </div>
 </dd>
@@ -994,6 +1004,9 @@ context:$&lt;variable-name&gt; in &lt;field-context&gt;</pre>
 &lt;date&gt; + &lt;duration&gt;
 &lt;duration&gt; + &lt;date&gt;
 &lt;date&gt; - &lt;duration&gt;
+&lt;date-time&gt; + &lt;duration&gt;
+&lt;duration&gt; + &lt;date-time&gt;
+&lt;date-time&gt; - &lt;duration&gt;
 &lt;duration&gt; + &lt;duration&gt;
 &lt;duration&gt; - &lt;duration&gt;
 &lt;number&gt; * &lt;duration&gt;
@@ -1713,6 +1726,7 @@ SCOPE #&lt;flag&gt; @POST</pre>
 text(&lt;indicator&gt;) → text
 text(&lt;date&gt;) → text
 text(&lt;time&gt;) → text
+text(&lt;date-time&gt;) → text
 text(&lt;duration&gt;) → text</pre>
 </div>
 </div>
@@ -1747,6 +1761,14 @@ number(&lt;indicator&gt;) → number</pre>
 <div class="listingblock">
 <div class="content">
 <pre>time(&lt;text&gt;) → time</pre>
+</div>
+</div>
+</dd>
+<dt class="hdlist1"><a href="../functions/conversion.html#fn-date-time" class="xref page">date-time</a></dt>
+<dd>
+<div class="listingblock">
+<div class="content">
+<pre>date-time(&lt;text&gt;) → date-time</pre>
 </div>
 </div>
 </dd>
@@ -2068,7 +2090,8 @@ concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
 <dd>
 <div class="listingblock">
 <div class="content">
-<pre>add-duration(&lt;date&gt;, &lt;duration&gt;) → date</pre>
+<pre>add-duration(&lt;date&gt;, &lt;duration&gt;) → date
+add-duration(&lt;date-time&gt;, &lt;duration&gt;) → date-time</pre>
 </div>
 </div>
 </dd>
@@ -2076,7 +2099,8 @@ concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
 <dd>
 <div class="listingblock">
 <div class="content">
-<pre>subtract-duration(&lt;date&gt;, &lt;duration&gt;) → date</pre>
+<pre>subtract-duration(&lt;date&gt;, &lt;duration&gt;) → date
+subtract-duration(&lt;date-time&gt;, &lt;duration&gt;) → date-time</pre>
 </div>
 </div>
 </dd>
@@ -2084,7 +2108,8 @@ concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
 <dd>
 <div class="listingblock">
 <div class="content">
-<pre>year(&lt;date&gt;) → number</pre>
+<pre>year(&lt;date&gt;) → number
+year(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 </dd>
@@ -2092,7 +2117,8 @@ concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
 <dd>
 <div class="listingblock">
 <div class="content">
-<pre>month(&lt;date&gt;) → number</pre>
+<pre>month(&lt;date&gt;) → number
+month(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 </dd>
@@ -2100,7 +2126,8 @@ concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
 <dd>
 <div class="listingblock">
 <div class="content">
-<pre>day(&lt;date&gt;) → number</pre>
+<pre>day(&lt;date&gt;) → number
+day(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 </dd>
@@ -2108,7 +2135,8 @@ concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
 <dd>
 <div class="listingblock">
 <div class="content">
-<pre>hours(&lt;time&gt;) → number</pre>
+<pre>hours(&lt;time&gt;) → number
+hours(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 </dd>
@@ -2116,7 +2144,8 @@ concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
 <dd>
 <div class="listingblock">
 <div class="content">
-<pre>minutes(&lt;time&gt;) → number</pre>
+<pre>minutes(&lt;time&gt;) → number
+minutes(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 </dd>
@@ -2124,7 +2153,8 @@ concat(&lt;text&gt;, &lt;text&gt;, …) → text</pre>
 <dd>
 <div class="listingblock">
 <div class="content">
-<pre>seconds(&lt;time&gt;) → number</pre>
+<pre>seconds(&lt;time&gt;) → number
+seconds(&lt;date-time&gt;) → number</pre>
 </div>
 </div>
 </dd>
